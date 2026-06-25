@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPO Research Report — Juli 2026 | 6 Calon Emiten BEI</title>
+<style>
+  :root {
+    --ink: #0d1117;
+    --ink-muted: #3a4152;
+    --ink-faint: #6b7583;
+    --bg: #f8f7f4;
+    --bg-card: #ffffff;
+    --accent: #1a3a6b;
+    --accent2: #c8a84b;
+    --accent3: #2d6a4f;
+    --danger: #c0392b;
+    --warn: #d35400;
+    --good: #1a7a4a;
+    --border: #dde0e7;
+    --border-strong: #b0b8c4;
+    --font-display: 'Georgia', 'Times New Roman', serif;
+    --font-body: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-data: 'Courier New', 'Consolas', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--accent);
+    color: #fff;
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 340px; height: 340px;
+    border: 2px solid rgba(200,168,75,0.25);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: 60px;
+    width: 220px; height: 220px;
+    border: 2px solid rgba(200,168,75,0.15);
+    border-radius: 50%;
+  }
+  .cover-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+  .cover h1 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 400;
+    line-height: 1.2;
+    max-width: 680px;
+    margin-bottom: 20px;
+  }
+  .cover-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .cover-meta-item strong { color: var(--accent2); display: block; font-size: 15px; }
+
+  /* ── TICKER STRIP ── */
+  .ticker-strip {
+    background: var(--accent2);
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .ticker-item {
+    padding: 10px 24px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+    border-right: 1px solid rgba(26,58,107,0.2);
+    letter-spacing: 0.5px;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── NAV TOC ── */
+  .toc-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+  }
+  .toc-inner {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 24px;
+    align-items: center;
+  }
+  .toc-inner a {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-decoration: none;
+    padding: 4px 10px;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-weight: 500;
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-inner a:hover { background: var(--accent); color: #fff; }
+
+  /* ── SECTION ── */
+  .section {
+    padding: 52px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    font-family: var(--font-data);
+    font-size: 11px;
+    color: var(--accent2);
+    font-weight: 700;
+    letter-spacing: 1px;
+    min-width: 24px;
+  }
+  .section h2 {
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.5vw, 26px);
+    font-weight: 400;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent2);
+    padding-bottom: 6px;
+  }
+
+  /* ── CARDS ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 24px;
+  }
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    position: relative;
+  }
+  .card-ticker {
+    font-family: var(--font-data);
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--accent2);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .card-desc { font-size: 13px; color: var(--ink-muted); margin-bottom: 16px; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-right: 4px;
+    margin-bottom: 4px;
+  }
+  .badge-sector { background: #e8f0fe; color: #1a3a6b; }
+  .badge-syariah { background: #e6f4ea; color: #1a7a4a; }
+  .badge-warn { background: #fff3e0; color: #d35400; }
+
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+  .kv:last-child { border-bottom: none; }
+  .kv-label { color: var(--ink-muted); }
+  .kv-val { font-weight: 600; text-align: right; }
+  .kv-val.red { color: var(--danger); }
+  .kv-val.green { color: var(--good); }
+  .kv-val.orange { color: var(--warn); }
+
+  /* ── RATING PILL ── */
+  .rating {
+    position: absolute;
+    top: 20px; right: 20px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    font-family: var(--font-display);
+  }
+  .rating-A { background: #e6f4ea; color: #1a7a4a; }
+  .rating-B { background: #e8f0fe; color: #1a3a6b; }
+  .rating-C { background: #fff3e0; color: #d35400; }
+  .rating-D { background: #fce8e6; color: #c0392b; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead { background: var(--accent); color: #fff; }
+  thead th { padding: 10px 14px; text-align: left; font-weight: 600; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #f4f6fb; }
+  tbody tr:hover { background: #edf2ff; }
+  td, th { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+  td { vertical-align: top; }
+  td.num { text-align: right; font-family: var(--font-data); font-size: 12px; }
+  td.pos { color: var(--good); font-weight: 600; }
+  td.neg { color: var(--danger); font-weight: 600; }
+  td.warn { color: var(--warn); font-weight: 600; }
+  .highlight-row { background: #fffbea !important; }
+
+  /* ── VERDICT BOXES ── */
+  .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .verdict-box {
+    border-left: 4px solid var(--accent2);
+    background: var(--bg-card);
+    padding: 18px 20px;
+    border-radius: 0 6px 6px 0;
+  }
+  .verdict-box.red { border-color: var(--danger); }
+  .verdict-box.green { border-color: var(--good); }
+  .verdict-box.blue { border-color: var(--accent); }
+  .verdict-box.orange { border-color: var(--warn); }
+  .verdict-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 6px; font-weight: 700; }
+  .verdict-ticker { font-family: var(--font-data); font-weight: 700; font-size: 20px; color: var(--accent); }
+  .verdict-desc { font-size: 13px; color: var(--ink-muted); margin-top: 6px; line-height: 1.5; }
+
+  /* ── SCORECARD ── */
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 8px 0;
+    font-size: 13px;
+  }
+  .score-label { min-width: 180px; color: var(--ink-muted); }
+  .score-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--accent);
+    transition: width 0.6s ease;
+  }
+  .score-num { min-width: 36px; text-align: right; font-weight: 700; font-family: var(--font-data); }
+
+  /* ── RISK HEATMAP ── */
+  .risk-cell { width: 20px; height: 20px; border-radius: 3px; display: inline-block; }
+  .r1 { background: #c8f4c8; }
+  .r2 { background: #a8dfa8; }
+  .r3 { background: #f7c948; }
+  .r4 { background: #f4a142; }
+  .r5 { background: #e05252; }
+
+  /* ── RECOMMENDATION BADGE ── */
+  .rec-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .rec-strong-buy { background: #1a7a4a; color: #fff; }
+  .rec-buy { background: #2d6a4f; color: #fff; }
+  .rec-accumulate { background: #3a7fbf; color: #fff; }
+  .rec-hold { background: #8a8a8a; color: #fff; }
+  .rec-reduce { background: var(--warn); color: #fff; }
+  .rec-sell { background: var(--danger); color: #fff; }
+
+  /* ── DIVIDER ── */
+  .divider { border: none; border-top: 2px solid var(--accent2); margin: 32px 0; opacity: 0.35; }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: #fffbea;
+    border: 1px solid #f0d060;
+    border-left: 4px solid var(--accent2);
+    border-radius: 0 6px 6px 0;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .callout.danger { background: #fff5f5; border-color: #f5a0a0; border-left-color: var(--danger); }
+  .callout.success { background: #f0faf4; border-color: #a0d8b0; border-left-color: var(--good); }
+  .callout strong { color: var(--ink); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--accent);
+    color: rgba(255,255,255,0.6);
+    padding: 32px 48px;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 0;
+  }
+  .footer strong { color: rgba(255,255,255,0.9); }
+
+  /* ── ESG ── */
+  .esg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 8px 0;
+  }
+  .esg-box {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px;
+    text-align: center;
+  }
+  .esg-letter { font-size: 13px; font-weight: 700; color: var(--ink-faint); }
+  .esg-score { font-size: 24px; font-weight: 700; font-family: var(--font-display); color: var(--accent); }
+  .esg-label { font-size: 11px; color: var(--ink-faint); }
+
+  /* ── PRINT ── */
+  @media print {
+    .toc-bar { display: none; }
+    .section { break-inside: avoid; }
+  }
+
+  @media (max-width: 640px) {
+    .cover { padding: 40px 20px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .esg-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════ COVER ══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-label">Equity Research · IPO Due Diligence</div>
+  <h1>Enam Calon Emiten IPO BEI<br>Juli 2026</h1>
+  <p class="cover-sub">Analisis komprehensif atas JELI, JECX, BACH, EMMI, PRDL, dan RANS — mencakup keuangan, valuasi, risiko, dan rekomendasi investasi berbasis data prospektus resmi serta informasi publik terbaru.</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>26 Juni 2026</strong>Tanggal Riset</div>
+    <div class="cover-meta-item"><strong>6 Emiten</strong>Dianalisis</div>
+    <div class="cover-meta-item"><strong>Juli 2026</strong>Periode Listing</div>
+    <div class="cover-meta-item"><strong>Senior Equity Research</strong>Peran Analis</div>
+  </div>
+</div>
+
+<div class="ticker-strip">
+  <div class="ticker-item">JELI · Rp900–1.120</div>
+  <div class="ticker-item">JECX · Rp1.200–1.400</div>
+  <div class="ticker-item">BACH · Rp400–500</div>
+  <div class="ticker-item">EMMI · Rp446–515</div>
+  <div class="ticker-item">PRDL · Rp100–120</div>
+  <div class="ticker-item">RANS · Rp135–170</div>
+</div>
+
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#s1">1. Exec Summary</a>
+    <a href="#s2">2. Company Overview</a>
+    <a href="#s3">3. Industri</a>
+    <a href="#s4">4. Bisnis Model</a>
+    <a href="#s5">5. Keuangan</a>
+    <a href="#s6">6. Rasio</a>
+    <a href="#s7">7. Quality of Earnings</a>
+    <a href="#s8">8. Cash Flow</a>
+    <a href="#s9">9. IPO Analysis</a>
+    <a href="#s10">10. Valuation</a>
+    <a href="#s11">11. SWOT</a>
+    <a href="#s12">12. Risiko</a>
+    <a href="#s13">13. ESG</a>
+    <a href="#s14">14. Manajemen</a>
+    <a href="#s15">15. Dividen</a>
+    <a href="#s16">16. Competitive Advantage</a>
+    <a href="#s17">17. Scorecard</a>
+    <a href="#s18">18. Rekomendasi</a>
+    <a href="#s19">19. Ranking</a>
+    <a href="#s20">20. Final Verdict</a>
+  </div>
+</nav>
+
+<div class="container">
+
+<!-- ══ 1. EXECUTIVE SUMMARY ══ -->
+<div class="section" id="s1">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>Executive Summary</h2>
+  </div>
+
+  <p style="margin-bottom:18px; color:var(--ink-muted);">Tujuh emiten mengantri IPO di BEI sepanjang Juli 2026. Riset ini mengkaji enam di antaranya yang berasal dari tiga sektor berbeda: <strong>Consumer Non-Cyclical</strong> (JELI), <strong>Healthcare</strong> (JECX, EMMI, PRDL), <strong>Infrastructure/Industrial</strong> (BACH), dan <strong>Media &amp; Entertainment</strong> (RANS). Berikut snapshot eksekutif masing-masing emiten.</p>
+
+  <div class="card-grid">
+
+    <!-- JELI -->
+    <div class="card">
+      <div class="rating rating-B">B+</div>
+      <div class="card-ticker">JELI · LISTING 7 JULI</div>
+      <h3>PT Niramas Utama Tbk</h3>
+      <p class="card-desc">Produsen makanan &amp; minuman dessert merek INACO. Market leader nata de coco dan jelly drink Indonesia sejak 1990.</p>
+      <span class="badge badge-sector">Consumer Staples</span>
+      <span class="badge badge-syariah">Syariah</span>
+      <hr style="margin:12px 0; border:none; border-top:1px dashed var(--border)">
+      <div class="kv"><span class="kv-label">Harga IPO</span><span class="kv-val">Rp900–1.120</span></div>
+      <div class="kv"><span class="kv-label">P/E Indikatif</span><span class="kv-val warn">31–39x</span></div>
+      <div class="kv"><span class="kv-label">Pendapatan FY25</span><span class="kv-val">Rp753 M</span></div>
+      <div class="kv"><span class="kv-label">Laba FY25</span><span class="kv-val green">Rp39 M (+202%)</span></div>
+      <div class="kv"><span class="kv-label">Dana IPO</span><span class="kv-val">Rp392 M</span></div>
+      <div class="kv"><span class="kv-label">Thesis</span><span class="kv-val">Brand kuat, ekspansi kapasitas</span></div>
+      <div class="kv"><span class="kv-label">⚠ Risiko Utama</span><span class="kv-val red">Revenue turun 2 tahun berturut</span></div>
+    </div>
+
+    <!-- JECX -->
+    <div class="card">
+      <div class="rating rating-A">A−</div>
+      <div class="card-ticker">JECX · LISTING 7 JULI</div>
+      <h3>PT Nitrasanata Dharma Tbk</h3>
+      <p class="card-desc">Operator Jakarta Eye Centre (JEC) — jaringan rumah sakit dan klinik mata terbesar di Indonesia. Afiliasi Grup Emtek.</p>
+      <span class="badge badge-sector">Healthcare</span>
+      <span class="badge badge-syariah">Syariah</span>
+      <hr style="margin:12px 0; border:none; border-top:1px dashed var(--border)">
+      <div class="kv"><span class="kv-label">Harga IPO</span><span class="kv-val">Rp1.200–1.400</span></div>
+      <div class="kv"><span class="kv-label">P/E Indikatif</span><span class="kv-val red">52,9–61,7x</span></div>
+      <div class="kv"><span class="kv-label">Laba FY25</span><span class="kv-val green">Rp73,76 M</span></div>
+      <div class="kv"><span class="kv-label">Market Cap</span><span class="kv-val">Rp3,9–4,55 T</span></div>
+      <div class="kv"><span class="kv-label">Dana IPO</span><span class="kv-val">Rp683 M</span></div>
+      <div class="kv"><span class="kv-label">Thesis</span><span class="kv-val">Premium healthcare, brand terkuat</span></div>
+      <div class="kv"><span class="kv-label">⚠ Risiko Utama</span><span class="kv-val red">Valuasi sangat mahal; banyak bayar utang</span></div>
+    </div>
+
+    <!-- BACH -->
+    <div class="card">
+      <div class="rating rating-A">A</div>
+      <div class="card-ticker">BACH · LISTING 7 JULI</div>
+      <h3>PT Bach Multi Global Tbk</h3>
+      <p class="card-desc">Distributor genset &amp; kontraktor infrastruktur telekomunikasi. Afiliasi Grup Djarum melalui TOWR.</p>
+      <span class="badge badge-sector">Infrastructure</span>
+      <span class="badge badge-syariah">Syariah</span>
+      <hr style="margin:12px 0; border:none; border-top:1px dashed var(--border)">
+      <div class="kv"><span class="kv-label">Harga IPO</span><span class="kv-val">Rp400–500</span></div>
+      <div class="kv"><span class="kv-label">P/E Indikatif</span><span class="kv-val green">10,5–13,1x</span></div>
+      <div class="kv"><span class="kv-label">Pendapatan FY25</span><span class="kv-val">Rp1,73 T (+40%)</span></div>
+      <div class="kv"><span class="kv-label">Laba FY25</span><span class="kv-val green">Rp155,55 M (+98%)</span></div>
+      <div class="kv"><span class="kv-label">Dana IPO</span><span class="kv-val">Rp307,5 M</span></div>
+      <div class="kv"><span class="kv-label">Thesis</span><span class="kv-val">Valuasi murah, Djarum ecosystem</span></div>
+      <div class="kv"><span class="kv-label">⚠ Risiko Utama</span><span class="kv-val warn">29,6% dana untuk bayar utang; kas seret</span></div>
+    </div>
+
+    <!-- EMMI -->
+    <div class="card">
+      <div class="rating rating-B">B</div>
+      <div class="card-ticker">EMMI · LISTING 8 JULI</div>
+      <h3>PT ESA Medika Mandiri Tbk</h3>
+      <p class="card-desc">Distributor &amp; produsen alat kesehatan — operating theatre, ICU, alat diagnostik. Melayani 200+ RS &amp; institusi kesehatan.</p>
+      <span class="badge badge-sector">Healthcare</span>
+      <span class="badge badge-warn">Non-Syariah</span>
+      <hr style="margin:12px 0; border:none; border-top:1px dashed var(--border)">
+      <div class="kv"><span class="kv-label">Harga IPO</span><span class="kv-val">Rp446–515</span></div>
+      <div class="kv"><span class="kv-label">P/E Indikatif</span><span class="kv-val warn">22,8–26,3x</span></div>
+      <div class="kv"><span class="kv-label">Pendapatan FY25</span><span class="kv-val">Rp454,64 M (+18%)</span></div>
+      <div class="kv"><span class="kv-label">Laba FY25</span><span class="kv-val green">Rp34,13 M (+210%)</span></div>
+      <div class="kv"><span class="kv-label">Dana IPO</span><span class="kv-val">Rp269 M</span></div>
+      <div class="kv"><span class="kv-label">Thesis</span><span class="kv-val">Sole distributor brand global, proyek Kemenkes</span></div>
+      <div class="kv"><span class="kv-label">⚠ Risiko Utama</span><span class="kv-val red">98,5% revenue dari pemerintah; leverage tinggi</span></div>
+    </div>
+
+    <!-- PRDL -->
+    <div class="card">
+      <div class="rating rating-A">A</div>
+      <div class="card-ticker">PRDL · LISTING 9 JULI</div>
+      <h3>PT Prodia Diagnostic Line Tbk</h3>
+      <p class="card-desc">Produsen alat diagnostik IVD bermerek Proline. Anak usaha Prodia Group (PRDA). Distribusi ke 370 kab/kota.</p>
+      <span class="badge badge-sector">Healthcare</span>
+      <span class="badge badge-syariah">Syariah</span>
+      <hr style="margin:12px 0; border:none; border-top:1px dashed var(--border)">
+      <div class="kv"><span class="kv-label">Harga IPO</span><span class="kv-val">Rp100–120</span></div>
+      <div class="kv"><span class="kv-label">P/E Indikatif</span><span class="kv-val green">10,3–12,4x</span></div>
+      <div class="kv"><span class="kv-label">Pendapatan FY25</span><span class="kv-val">Rp74,37 M (+27%)</span></div>
+      <div class="kv"><span class="kv-label">Laba FY25</span><span class="kv-val green">Rp16,99 M (+70%)</span></div>
+      <div class="kv"><span class="kv-label">Dana IPO</span><span class="kv-val">Rp62,75 M</span></div>
+      <div class="kv"><span class="kv-label">Thesis</span><span class="kv-val">Valuasi termurah; NPM &amp; ROE tinggi</span></div>
+      <div class="kv"><span class="kv-label">⚠ Risiko Utama</span><span class="kv-val warn">Emisi kecil; 56,8% dana bayar utang; revenue volatile</span></div>
+    </div>
+
+    <!-- RANS -->
+    <div class="card">
+      <div class="rating rating-C">C+</div>
+      <div class="card-ticker">RANS · LISTING 10 JULI</div>
+      <h3>PT RANS Entertainmen Indonesia Tbk</h3>
+      <p class="card-desc">Ekosistem media &amp; hiburan milik Raffi Ahmad &amp; Nagita Slavina: konten, konser, IP produk, Cipungland, Slavina.</p>
+      <span class="badge badge-sector">Media &amp; Entertainment</span>
+      <span class="badge badge-warn">Non-Syariah</span>
+      <hr style="margin:12px 0; border:none; border-top:1px dashed var(--border)">
+      <div class="kv"><span class="kv-label">Harga IPO</span><span class="kv-val">Rp135–170</span></div>
+      <div class="kv"><span class="kv-label">P/E Indikatif</span><span class="kv-val warn">30–38x</span></div>
+      <div class="kv"><span class="kv-label">Pendapatan FY25</span><span class="kv-val red">Rp353,38 M (−14%)</span></div>
+      <div class="kv"><span class="kv-label">Laba FY25</span><span class="kv-val red">Rp56,69 M (−42%)</span></div>
+      <div class="kv"><span class="kv-label">Dana IPO</span><span class="kv-val">Rp429 M</span></div>
+      <div class="kv"><span class="kv-label">Thesis</span><span class="kv-val">155 juta followers; hype &amp; listing gain</span></div>
+      <div class="kv"><span class="kv-label">⚠ Risiko Utama</span><span class="kv-val red">Revenue turun 3 tahun; ketergantungan figur publik</span></div>
+    </div>
+
+  </div><!-- /card-grid -->
+</div><!-- /section 1 -->
+
+
+<!-- ══ 2. COMPANY OVERVIEW ══ -->
+<div class="section" id="s2">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Company Overview</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Aspek</th>
+          <th>JELI</th>
+          <th>JECX</th>
+          <th>BACH</th>
+          <th>EMMI</th>
+          <th>PRDL</th>
+          <th>RANS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nama Lengkap</strong></td>
+          <td>PT Niramas Utama Tbk</td>
+          <td>PT Nitrasanata Dharma Tbk</td>
+          <td>PT Bach Multi Global Tbk</td>
+          <td>PT ESA Medika Mandiri Tbk</td>
+          <td>PT Prodia Diagnostic Line Tbk</td>
+          <td>PT RANS Entertainmen Indonesia Tbk</td>
+        </tr>
+        <tr>
+          <td><strong>Berdiri</strong></td>
+          <td>1990 (35+ tahun)</td>
+          <td>Grup JEC Eye Hospitals</td>
+          <td>September 2006</td>
+          <td>2000 (25+ tahun)</td>
+          <td>Anak usaha Prodia Group</td>
+          <td>Perusahaan Raffi Ahmad &amp; Nagita</td>
+        </tr>
+        <tr>
+          <td><strong>Sektor</strong></td>
+          <td>Consumer Staples / F&amp;B</td>
+          <td>Healthcare — Rumah Sakit Mata</td>
+          <td>Infrastructure / Industrial</td>
+          <td>Healthcare — Alat Kesehatan</td>
+          <td>Healthcare — Diagnostik IVD</td>
+          <td>Media &amp; Entertainment</td>
+        </tr>
+        <tr>
+          <td><strong>Produk/Jasa Utama</strong></td>
+          <td>Nata de coco, jelly drink, pudding, INACO brand</td>
+          <td>Layanan spesialis mata, 5 RS + 11 klinik</td>
+          <td>Genset (Himoinsa) + konstruksi telekomunikasi 41.000 site</td>
+          <td>Alat medis ruang operasi, ICU, distribusi alkes global</td>
+          <td>Alat diagnostik IVD merek Proline (kimia klinik, hematologi, biomolekuler)</td>
+          <td>Konten digital, konser, brand ambassador, Cipungland, kosmetik Slavina</td>
+        </tr>
+        <tr>
+          <td><strong>Afiliasi Grup</strong></td>
+          <td>PT Niramas Utama International (73,92%)</td>
+          <td>Grup Emtek</td>
+          <td>Grup Djarum / TOWR (SARANA MENARA)</td>
+          <td>Independen</td>
+          <td>Prodia Group (PRDA); 10% dimiliki Diasys GmbH Jerman</td>
+          <td>Raffi Ahmad &amp; Nagita Slavina (pemegang saham utama)</td>
+        </tr>
+        <tr>
+          <td><strong>Fasilitas</strong></td>
+          <td>4 pabrik: Bekasi, Pandaan, Pontianak, Sukabumi</td>
+          <td>1 kantor pusat, 5 RS, 11 klinik mata seluruh Indonesia</td>
+          <td>Jaringan 41.000 site telekomunikasi</td>
+          <td>1 kantor pusat, 2 fasilitas produksi, 4 kantor perwakilan</td>
+          <td>Jaringan 370 kab/kota, 7.600+ pelanggan</td>
+          <td>11 entitas anak + 4 entitas asosiasi</td>
+        </tr>
+        <tr>
+          <td><strong>Pelanggan Kunci</strong></td>
+          <td>Ritel modern, ekspor ke 7 negara</td>
+          <td>Pasien individu, BPJS, perusahaan asuransi</td>
+          <td>BBRI, BMRI, ISAT, EXCL, Protelindo, TOWR, SUPR</td>
+          <td>200+ RS &amp; institusi kesehatan, Kemenkes</td>
+          <td>PT Rajawali Nusindo (33%), fasilitas kesehatan</td>
+          <td>Brand advertiser, penonton konser, pengguna sosmed 155 juta followers</td>
+        </tr>
+        <tr>
+          <td><strong>Direktur Utama</strong></td>
+          <td>Data tidak tersedia publik secara rinci</td>
+          <td>Data tidak tersedia publik secara rinci</td>
+          <td>Budi Kurniawan Hartanto</td>
+          <td>Data tidak tersedia publik secara rinci</td>
+          <td>Cristina Sandjaja</td>
+          <td>Nagita Slavina (Dirut; komitmen 3 tahun)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 3. INDUSTRY ANALYSIS ══ -->
+<div class="section" id="s3">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Industry Analysis</h2>
+  </div>
+
+  <h3 style="color:var(--accent); margin-bottom:12px; font-size:16px;">Tabel Perbandingan Industri &amp; Posisi Kompetitif</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emiten</th>
+          <th>Industri</th>
+          <th>Ukuran Pasar</th>
+          <th>CAGR Estimasi</th>
+          <th>Tren Utama</th>
+          <th>Kompetitor Utama</th>
+          <th>Posisi Kompetitif</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JELI</strong></td>
+          <td>F&amp;B Dessert / Snack Sehat</td>
+          <td>Industri F&amp;B kontribusi 19,07% PDB nasional 2025</td>
+          <td>~5–7%/tahun</td>
+          <td>Tren gaya hidup sehat, pertumbuhan penduduk 288 juta</td>
+          <td>ABC Kool (jelly), Arum Manis, produk impor</td>
+          <td><strong>Market leader jelly (49,57%), nata de coco (19,87%), pudding (16,01%)</strong></td>
+        </tr>
+        <tr>
+          <td><strong>JECX</strong></td>
+          <td>Rumah Sakit Spesialis Mata</td>
+          <td>Skrining 55 juta penduduk — 17% gangguan penglihatan</td>
+          <td>~12–15%/tahun</td>
+          <td>Aging population, KEK Medical Tourism Bali, JKN coverage</td>
+          <td>RS mata swasta lain (BEC, Lasik Plus), RS umum</td>
+          <td><strong>Top Brand Index tertinggi 43%; 16 fasilitas</strong></td>
+        </tr>
+        <tr>
+          <td><strong>BACH</strong></td>
+          <td>Genset &amp; Infrastruktur Telko</td>
+          <td>Pasar genset nasional US$679 juta (2024) → US$1,76 miliar (2035)</td>
+          <td>~8–10%/tahun</td>
+          <td>Data center, hilirisasi, 5G rollout, backup power demand</td>
+          <td>Aggreko, distributor genset lain, kontraktor telko</td>
+          <td><strong>Sole agent Himoinsa; 41.000 site telko Grup Djarum</strong></td>
+        </tr>
+        <tr>
+          <td><strong>EMMI</strong></td>
+          <td>Distribusi &amp; Produksi Alkes</td>
+          <td>CAGR ~8,68% hingga 2030</td>
+          <td>~8,68%/tahun</td>
+          <td>JKN ekspansi, TKDN alkes, program 500 RS Kemenkes 2029</td>
+          <td>Oneject, Mitra Keluarga Medika, distributor alkes global</td>
+          <td><strong>Sole distributor brand Jerman; 200+ RS klien; 25+ tahun</strong></td>
+        </tr>
+        <tr>
+          <td><strong>PRDL</strong></td>
+          <td>Alat Diagnostik IVD</td>
+          <td>Bagian dari pasar alkes Indonesia CAGR 8,68%</td>
+          <td>~10–12%/tahun</td>
+          <td>Diagnostik pencegahan, BPJS preventive health, biomolekular</td>
+          <td>Sysmex, Roche Diagnostics, Abbott, Bio-Rad</td>
+          <td><strong>Ekosistem Prodia; 70%+ faskes Indonesia pakai produknya</strong></td>
+        </tr>
+        <tr>
+          <td><strong>RANS</strong></td>
+          <td>Media, Hiburan, &amp; IP</td>
+          <td>Industri hiburan &amp; media digital Indonesia tumbuh</td>
+          <td>~10–15% (platform digital)</td>
+          <td>Monetisasi creator economy, konser post-pandemi, AI content</td>
+          <td>MNC Group, Elang Mahkota (Emtek), MD Entertainment</td>
+          <td><strong>Keunggulan influencer; 155 juta followers lintas platform</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout" style="margin-top:20px;">
+    <strong>Porter's Five Forces — Catatan Kritis:</strong> Sektor healthcare (JECX, EMMI, PRDL) memiliki <em>bargaining power supplier</em> moderat namun entry barrier tinggi berkat lisensi, sertifikasi, dan relasi institusional. BACH memiliki moat dari ekosistem Djarum &amp; sole agency. JELI terpapar persaingan private label ritel modern. RANS rentan terhadap substitusi platform &amp; perubahan tren influencer.
+  </div>
+</div>
+
+
+<!-- ══ 4. BUSINESS MODEL ══ -->
+<div class="section" id="s4">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Business Model Analysis</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimensi</th>
+          <th>JELI</th>
+          <th>JECX</th>
+          <th>BACH</th>
+          <th>EMMI</th>
+          <th>PRDL</th>
+          <th>RANS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Revenue Stream</strong></td>
+          <td>Penjualan produk INACO (DN &amp; ekspor)</td>
+          <td>Layanan medis, operasi mata, optik, konsultasi</td>
+          <td>Penjualan genset (56%) + jasa telko (44%)</td>
+          <td>Penjualan alkes, jasa instalasi, pemeliharaan</td>
+          <td>Penjualan instrumen IVD + reagen recurring</td>
+          <td>Brand ambassador, konser, penjualan produk IP, konten</td>
+        </tr>
+        <tr>
+          <td><strong>Recurring Revenue</strong></td>
+          <td>Tinggi — produk FMCG rutin dikonsumsi</td>
+          <td>Tinggi — pasien kembali berulang; lensa kontak</td>
+          <td>Sedang-Tinggi — kontrak jasa pemeliharaan telko jangka panjang</td>
+          <td>Rendah-Sedang — bergantung proyek pengadaan; rencana consumables baru</td>
+          <td>Tinggi — reagen habis pakai (recurring ≥ instrumen)</td>
+          <td>Rendah — project-based; hype &amp; season-driven</td>
+        </tr>
+        <tr>
+          <td><strong>Switching Cost</strong></td>
+          <td>Rendah — konsumen bisa pilih merek lain</td>
+          <td>Tinggi — kepercayaan dokter spesialis</td>
+          <td>Sedang-Tinggi — integrasi sistem genset &amp; pemeliharaan</td>
+          <td>Sedang — RS perlu kalibrasi &amp; purna jual</td>
+          <td>Tinggi — instrumen terikat pada reagen PRDL</td>
+          <td>Sangat Rendah — audiens bisa berpindah platform</td>
+        </tr>
+        <tr>
+          <td><strong>Economic Moat</strong></td>
+          <td>Brand + distribusi 251 titik + 35 tahun reputasi</td>
+          <td>Brand premium + jaringan spesialis mata terluas</td>
+          <td>Sole agency Himoinsa + ekosistem Djarum (captive clients)</td>
+          <td>Sole distributor brand global + sertifikasi alkes khusus</td>
+          <td>Ekosistem Prodia (PRDA) + kemitraan Diasys Jerman</td>
+          <td>Nama besar Raffi &amp; Nagita — sulit ditiru tapi fragile</td>
+        </tr>
+        <tr>
+          <td><strong>Mudah Ditiru?</strong></td>
+          <td>Sedang — brand bisa dibangun, tapi 35 tahun ≠ mudah</td>
+          <td>Sulit — lisensi RS + spesialis mata + brand premium</td>
+          <td>Sedang — sole agency bisa berakhir; tapi ekosistem TOWR unik</td>
+          <td>Sulit — sole distributor + sertifikasi teknis kompleks</td>
+          <td>Sedang-Sulit — ekosistem Prodia captive, tapi kompetitor global kuat</td>
+          <td>Sangat Mudah — influencer lain bisa muncul kapan saja</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 5. FINANCIAL STATEMENT ══ -->
+<div class="section" id="s5">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Financial Statement Analysis</h2>
+  </div>
+
+  <div class="callout">
+    <strong>Catatan Data:</strong> Data diambil dari prospektus resmi masing-masing emiten. Beberapa angka detail (EBITDA, capex, operating cash flow per emiten) tidak diungkapkan secara lengkap di prospektus ringkas publik; akan ditandai <em>N/A (tidak tersedia publik)</em>.
+  </div>
+
+  <h3 style="color:var(--accent); margin:20px 0 12px; font-size:16px;">Tabel Kinerja Keuangan Komprehensif FY2023–2025</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Metrik (Rp Miliar)</th>
+          <th>JELI FY23</th><th>JELI FY24</th><th>JELI FY25</th>
+          <th>BACH FY23</th><th>BACH FY24</th><th>BACH FY25</th>
+          <th>PRDL FY23</th><th>PRDL FY24</th><th>PRDL FY25</th>
+          <th>RANS FY23</th><th>RANS FY24</th><th>RANS FY25</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pendapatan</strong></td>
+          <td class="num">838,9</td><td class="num">788,4</td><td class="num pos">753,1</td>
+          <td class="num">1.002</td><td class="num">1.241</td><td class="num pos">1.727</td>
+          <td class="num">111,8</td><td class="num neg">58,7</td><td class="num pos">74,4</td>
+          <td class="num">437,8</td><td class="num neg">410,5</td><td class="num neg">353,4</td>
+        </tr>
+        <tr>
+          <td><strong>Laba Bersih</strong></td>
+          <td class="num">~1,4</td><td class="num">12,9</td><td class="num pos">39,0</td>
+          <td class="num">~78</td><td class="num">78,5</td><td class="num pos">155,6</td>
+          <td class="num">35,8</td><td class="num neg">10,0</td><td class="num pos">17,0</td>
+          <td class="num">84,5</td><td class="num neg">97,1</td><td class="num neg">56,7</td>
+        </tr>
+        <tr>
+          <td><strong>Total Aset</strong></td>
+          <td class="num" colspan="2">N/A</td><td class="num">~552</td>
+          <td class="num" colspan="2">N/A</td><td class="num">1.230</td>
+          <td class="num" colspan="2">184,1</td><td class="num">194,4</td>
+          <td class="num" colspan="2">590,8</td><td class="num">461,0</td>
+        </tr>
+        <tr>
+          <td><strong>Total Liabilitas</strong></td>
+          <td class="num" colspan="3">N/A detail</td>
+          <td class="num" colspan="2">N/A</td><td class="num">696,7</td>
+          <td class="num" colspan="3">N/A detail</td>
+          <td class="num" colspan="3">N/A detail</td>
+        </tr>
+        <tr>
+          <td><strong>Ekuitas</strong></td>
+          <td class="num" colspan="3">~145 (est.)</td>
+          <td class="num" colspan="3">~533 (est.)</td>
+          <td class="num" colspan="2">N/A</td><td class="num">83</td>
+          <td class="num" colspan="3">N/A detail</td>
+        </tr>
+        <tr>
+          <td><strong>Laba YoY</strong></td>
+          <td class="num" colspan="2">▼</td><td class="num pos">+202%</td>
+          <td class="num" colspan="2">Flat</td><td class="num pos">+98%</td>
+          <td class="num" colspan="2">▼−72%</td><td class="num pos">+70%</td>
+          <td class="num"></td><td class="num pos">+15%</td><td class="num neg">−42%</td>
+        </tr>
+        <tr>
+          <td><strong>Revenue YoY</strong></td>
+          <td class="num"></td><td class="num neg">−6%</td><td class="num neg">−4,5%</td>
+          <td class="num"></td><td class="num pos">+24%</td><td class="num pos">+40%</td>
+          <td class="num"></td><td class="num neg">−48%</td><td class="num pos">+27%</td>
+          <td class="num"></td><td class="num neg">−6%</td><td class="num neg">−14%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout danger" style="margin-top:16px;">
+    <strong>Red Flag — JELI:</strong> Pendapatan turun dua tahun berturut-turut (dari Rp838,9 M → Rp753,1 M). Lonjakan laba 202% murni dari efisiensi biaya (COGS turun 12,58%), bukan pertumbuhan volume. Arus kas operasional dilaporkan turun 83% akibat piutang usaha meningkat ke Rp174 M.
+  </div>
+  <div class="callout danger">
+    <strong>Red Flag — RANS:</strong> Revenue turun tiga tahun berturut-turut (Rp437,8 M → Rp353,4 M). Laba 2025 turun 42% vs 2024. Segmen brand ambassador &amp; talent management merosot 51,55%.
+  </div>
+  <div class="callout success">
+    <strong>Highlight Positif — BACH:</strong> Pendapatan tumbuh konsisten 3 tahun berturut-turut (Rp1,00 T → Rp1,24 T → Rp1,73 T). Laba melonjak 98% di FY25. Margin operasional membaik.
+  </div>
+  <div class="callout success">
+    <strong>Highlight Positif — PRDL:</strong> NPM 22,8% dan ROE 20,5% sangat tinggi untuk ukuran perusahaan alkes. Jaringan distribusi melonjak dari 21 ke 45 distributor dalam setahun.
+  </div>
+
+  <!-- EMMI & JECX note -->
+  <div class="callout">
+    <strong>EMMI:</strong> Revenue +18% YoY; laba +210% YoY FY25. Namun leverage relatif tinggi; DER (liabilitas jangka panjang/ekuitas) membaik dari 1,28x (2023) → 0,74x (2025). <br><br>
+    <strong>JECX:</strong> Laba FY25 Rp73,76 M. Dividen meningkat konsisten 3 tahun: Rp63,25 M (2023) → Rp71,5 M (2024) → Rp76,5 M (2025). Data lengkap income statement belum tersedia dari prospektus ringkas publik.
+  </div>
+</div>
+
+
+<!-- ══ 6. FINANCIAL RATIOS ══ -->
+<div class="section" id="s6">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>Financial Ratio Analysis</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Rasio</th>
+          <th>JELI</th>
+          <th>JECX</th>
+          <th>BACH</th>
+          <th>EMMI</th>
+          <th>PRDL</th>
+          <th>RANS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ROE</strong></td>
+          <td class="num pos">26,82%</td>
+          <td class="num">N/A detail</td>
+          <td class="num pos">~29%</td>
+          <td class="num pos">N/A detail</td>
+          <td class="num pos">20,5%</td>
+          <td class="num warn">~16,6%*</td>
+        </tr>
+        <tr>
+          <td><strong>ROA</strong></td>
+          <td class="num">7,07%</td>
+          <td class="num">N/A detail</td>
+          <td class="num">~12,6%</td>
+          <td class="num">N/A detail</td>
+          <td class="num">~8,7%</td>
+          <td class="num warn">N/A detail</td>
+        </tr>
+        <tr>
+          <td><strong>NPM (Net Profit Margin)</strong></td>
+          <td class="num warn">5,2%</td>
+          <td class="num">N/A detail</td>
+          <td class="num pos">8,9%</td>
+          <td class="num warn">~7,5%</td>
+          <td class="num pos">22,8%</td>
+          <td class="num warn">16,0%</td>
+        </tr>
+        <tr>
+          <td><strong>GPM (Gross Profit Margin)</strong></td>
+          <td class="num">38,6%</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num pos">~45%+</td>
+          <td class="num">N/A detail</td>
+        </tr>
+        <tr>
+          <td><strong>OPM (Op. Profit Margin)</strong></td>
+          <td class="num pos">38,6%</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num warn">21,4%</td>
+        </tr>
+        <tr>
+          <td><strong>EBITDA Margin</strong></td>
+          <td class="num">13,58%</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+        </tr>
+        <tr>
+          <td><strong>DER (Liab/Ekuitas)</strong></td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num warn">~1,3x</td>
+          <td class="num warn">0,74x LT (membaik)</td>
+          <td class="num pos">Hampir debt-free 0,35x*</td>
+          <td class="num pos">DER rendah; kas Rp100 M</td>
+        </tr>
+        <tr>
+          <td><strong>P/E Indikatif IPO</strong></td>
+          <td class="num neg">31–39x</td>
+          <td class="num neg">52,9–61,7x</td>
+          <td class="num pos">10,5–13,1x</td>
+          <td class="num warn">22,8–26,3x</td>
+          <td class="num pos">10,3–12,4x</td>
+          <td class="num warn">30–38x</td>
+        </tr>
+        <tr>
+          <td><strong>PBV Indikatif IPO</strong></td>
+          <td class="num">N/A detail</td>
+          <td class="num">N/A detail</td>
+          <td class="num warn">2,1–2,6x</td>
+          <td class="num warn">2,1–2,2x</td>
+          <td class="num pos">1,29–1,44x</td>
+          <td class="num">N/A detail</td>
+        </tr>
+        <tr>
+          <td><strong>EPS (Laba per Saham)</strong></td>
+          <td class="num">Rp28,91 (proforma)</td>
+          <td class="num">N/A detail</td>
+          <td class="num">Rp38,1 (est.)</td>
+          <td class="num">N/A detail</td>
+          <td class="num">Rp13,93</td>
+          <td class="num">N/A detail</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>Market Cap Pasca-IPO</strong></td>
+          <td class="num">Rp1,21–1,51 T</td>
+          <td class="num">Rp3,9–4,55 T</td>
+          <td class="num">Rp1,63–2,04 T</td>
+          <td class="num">Rp777–898 M</td>
+          <td class="num">~Rp210 M (sangat kecil)</td>
+          <td class="num">N/A detail</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px; color:var(--ink-faint); margin-top:8px;">*Beberapa angka DER RANS dan ROE RANS berasal dari analisis komunitas investor berdasarkan prospektus, bukan laporan resmi keuangan lengkap. N/A = data tidak tersedia dari prospektus ringkas publik.</p>
+
+  <h3 style="color:var(--accent); margin:24px 0 12px; font-size:16px;">Perbandingan Valuasi P/E vs Pertumbuhan Laba</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Emiten</th><th>P/E IPO (tengah)</th><th>Laba Growth FY25</th><th>PEG Ratio (est.)</th><th>Kesimpulan</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>BACH</td><td class="num pos">11,8x</td><td class="num pos">+98%</td><td class="num pos">~0,12</td><td class="pos">SANGAT MURAH relatif pertumbuhan</td></tr>
+        <tr><td>PRDL</td><td class="num pos">11,3x</td><td class="num pos">+70%</td><td class="num pos">~0,16</td><td class="pos">MURAH — valuasi konservatif</td></tr>
+        <tr><td>EMMI</td><td class="num warn">24,5x</td><td class="num pos">+210%</td><td class="num pos">~0,12</td><td class="warn">Wajar jika laba growth berlanjut</td></tr>
+        <tr><td>JELI</td><td class="num warn">35x</td><td class="num pos">+202%</td><td class="num warn">~0,17</td><td class="warn">Premium; laba dari efisiensi bukan volume</td></tr>
+        <tr><td>RANS</td><td class="num neg">34x</td><td class="num neg">−42%</td><td class="num neg">N/M (negatif)</td><td class="neg">MAHAL; laba menurun = valuasi tidak justified</td></tr>
+        <tr><td>JECX</td><td class="num neg">57,3x</td><td class="num">N/A detail</td><td class="num neg">N/A</td><td class="neg">SANGAT MAHAL — hanya justified jika growth 30%+/tahun</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 7. QUALITY OF EARNINGS ══ -->
+<div class="section" id="s7">
+  <div class="section-header">
+    <span class="section-num">07</span>
+    <h2>Quality of Earnings</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emiten</th>
+          <th>Laba Operasional?</th>
+          <th>One-Off Income</th>
+          <th>Akrual / Piutang</th>
+          <th>Sustainability Laba</th>
+          <th>Skor Kualitas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JELI</strong></td>
+          <td class="warn">Ya, tapi dari efisiensi biaya bukan volume</td>
+          <td>Tidak teridentifikasi</td>
+          <td class="neg">Piutang usaha naik ke Rp174 M; op. cash flow −83%</td>
+          <td class="warn">RISIKO: laba baik, tapi cash flow lemah</td>
+          <td class="warn">⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td><strong>JECX</strong></td>
+          <td class="pos">Ya — dari operasi layanan kesehatan</td>
+          <td>Tidak teridentifikasi signifikan</td>
+          <td>N/A detail</td>
+          <td class="pos">Dividen naik 3 tahun berturut → laba berkualitas</td>
+          <td class="pos">⭐⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td><strong>BACH</strong></td>
+          <td class="pos">Ya — dari operasi genset &amp; telko</td>
+          <td>Tidak teridentifikasi</td>
+          <td class="warn">Modal kerja besar; genset butuh inventori tinggi</td>
+          <td class="warn">Laba naik tapi cash conversion perlu dicermati</td>
+          <td class="warn">⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td><strong>EMMI</strong></td>
+          <td class="pos">Ya — dari distribusi alkes</td>
+          <td>Tidak teridentifikasi</td>
+          <td class="warn">Siklus proyek pemerintah → piutang berpotensi panjang</td>
+          <td class="warn">Rencana consumables akan tingkatkan kualitas; saat ini project-based</td>
+          <td class="warn">⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td><strong>PRDL</strong></td>
+          <td class="pos">Ya — dari penjualan produk</td>
+          <td class="warn">FY23 ada proyek one-off Kemenkes (Rp111 M vs FY24 Rp58 M) → fluktuasi besar</td>
+          <td>N/A detail</td>
+          <td class="warn">Ketergantungan proyek pemerintah membuat laba volatile; FY25 recovery</td>
+          <td class="warn">⭐⭐⭐</td>
+        </tr>
+        <tr>
+          <td><strong>RANS</strong></td>
+          <td class="warn">Sebagian — laba FY24 termasuk gain pelepasan entitas anak Rp44,9 M (non-recurring)</td>
+          <td class="neg">FY24 ada laba non-recurring dari divestasi RPKSB</td>
+          <td>N/A detail</td>
+          <td class="neg">Laba core turun; segmen utama melemah; sustainability RENDAH</td>
+          <td class="neg">⭐⭐</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 8. CASH FLOW ══ -->
+<div class="section" id="s8">
+  <div class="section-header">
+    <span class="section-num">08</span>
+    <h2>Cash Flow Analysis</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emiten</th>
+          <th>Operating CF</th>
+          <th>Capex</th>
+          <th>Free Cash Flow</th>
+          <th>Kas &amp; Setara</th>
+          <th>Kualitas Arus Kas</th>
+          <th>Kebutuhan Modal Kerja</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JELI</strong></td>
+          <td class="neg">Turun 83% YoY</td>
+          <td>Ekspansi mesin baru pasca-IPO</td>
+          <td class="neg">Negatif / sangat tipis FY25</td>
+          <td>N/A detail</td>
+          <td class="neg">BURUK — piutang kembung, cash konversi lemah</td>
+          <td class="warn">Tinggi — ekspansi gummy candy &amp; jelly</td>
+        </tr>
+        <tr>
+          <td><strong>JECX</strong></td>
+          <td class="pos">Positif (est.)</td>
+          <td>Ekspansi klinik baru</td>
+          <td>N/A detail</td>
+          <td>N/A detail</td>
+          <td class="pos">BAIK — layanan medis cash-heavy</td>
+          <td class="warn">Sedang — ekspansi fasilitas</td>
+        </tr>
+        <tr>
+          <td><strong>BACH</strong></td>
+          <td class="warn">Positif tapi tertekan inventori</td>
+          <td>Rendah relatif revenue</td>
+          <td class="warn">Tertekan oleh kebutuhan genset inventori</td>
+          <td>N/A detail</td>
+          <td class="warn">SEDANG — inventori genset besar (436 unit tunggu dibayar)</td>
+          <td class="neg">Tinggi — Rp237 M pesanan genset belum terbayar</td>
+        </tr>
+        <tr>
+          <td><strong>EMMI</strong></td>
+          <td>N/A detail</td>
+          <td>Pembangunan pabrik Cikupa</td>
+          <td>N/A detail</td>
+          <td>N/A detail</td>
+          <td class="warn">SEDANG — siklus AR pemerintah panjang</td>
+          <td class="warn">Tinggi — stok alkes proyek Kemenkes</td>
+        </tr>
+        <tr>
+          <td><strong>PRDL</strong></td>
+          <td class="pos">Positif (est.)</td>
+          <td>Mesin produksi baru</td>
+          <td>N/A detail</td>
+          <td>N/A detail</td>
+          <td class="pos">CUKUP BAIK — recurring reagen</td>
+          <td>Sedang</td>
+        </tr>
+        <tr>
+          <td><strong>RANS</strong></td>
+          <td class="pos">Positif; kas meningkat ke Rp100 M</td>
+          <td>Cipungland (Rp80 M); konser</td>
+          <td>N/A detail</td>
+          <td class="pos">Rp100 M</td>
+          <td class="warn">SEDANG — kas naik tapi revenue turun; utang bank menyusut</td>
+          <td class="warn">Sedang — konser &amp; ekspansi Cipungland</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 9. IPO ANALYSIS ══ -->
+<div class="section" id="s9">
+  <div class="section-header">
+    <span class="section-num">09</span>
+    <h2>IPO Analysis</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter IPO</th>
+          <th>JELI</th>
+          <th>JECX</th>
+          <th>BACH</th>
+          <th>EMMI</th>
+          <th>PRDL</th>
+          <th>RANS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Listing</strong></td>
+          <td>7 Juli 2026</td>
+          <td>7 Juli 2026</td>
+          <td>7 Juli 2026</td>
+          <td>8 Juli 2026</td>
+          <td>9 Juli 2026</td>
+          <td>10 Juli 2026</td>
+        </tr>
+        <tr>
+          <td><strong>Saham Ditawarkan</strong></td>
+          <td>350 juta (25,93%)</td>
+          <td>488 juta (15%)</td>
+          <td>615 juta (15,06%)</td>
+          <td>522,85 juta (30%)</td>
+          <td>522,9 juta (30%)</td>
+          <td>2.525 juta (20,02%)</td>
+        </tr>
+        <tr>
+          <td><strong>Target Dana</strong></td>
+          <td>Rp392 M</td>
+          <td>Rp683 M</td>
+          <td>Rp307,5 M</td>
+          <td>Rp269 M</td>
+          <td>Rp62,75 M</td>
+          <td>Rp429 M</td>
+        </tr>
+        <tr>
+          <td><strong>Underwriter</strong></td>
+          <td>Sucor Sekuritas</td>
+          <td>LG Securities (est.)</td>
+          <td>Erdikha Elit Sekuritas</td>
+          <td>BRI Danareksa + INA Sekuritas</td>
+          <td>Sucor Sekuritas</td>
+          <td>Solo UW (kecil)</td>
+        </tr>
+        <tr>
+          <td><strong>Track Record UW</strong></td>
+          <td class="pos">Sucor: rekam jejak baik, saham sebelumnya outperform</td>
+          <td class="pos">LG: rekam jejak bagus (est.)</td>
+          <td class="warn">Erdikha: rekam jejak lebih terbatas</td>
+          <td class="pos">BRI Danareksa: tier 1 UW</td>
+          <td class="pos">Sucor: rekam jejak baik</td>
+          <td class="warn">Solo UW kecil — risiko penjaminan</td>
+        </tr>
+        <tr>
+          <td><strong>Penggunaan Dana</strong></td>
+          <td><strong>Produktif 89%</strong>: 51% ekspansi mesin, 18% capex, 11% bayar utang, 20% modal kerja</td>
+          <td><strong>Banyak bayar utang</strong>: Rp40 M (BCA) + Rp100 M (HSBC) + Rp135 M untuk anak usaha (mayoritas juga bayar utang)</td>
+          <td><strong>Campuran</strong>: 29,6% bayar utang (Rp91 M Bank Permata), 69,3% modal kerja beli genset</td>
+          <td><strong>Campuran</strong>: 19,9% bayar utang, 11,8% capex pabrik Cikupa, 68,7% modal kerja</td>
+          <td><strong>Sebagian besar bayar utang</strong>: 56,8% (Rp35,7 M) bayar utang BCA &amp; Panin, 29% capex, 8,5% modal kerja</td>
+          <td><strong>Mixed</strong>: 37,6% konser (OPEX), 19,8% Slavina (akuisisi ulang), 18,6% Cipungland, 10,3% AI/teknologi, sisa modal kerja</td>
+        </tr>
+        <tr>
+          <td><strong>Produktivitas Dana IPO</strong></td>
+          <td class="pos">TERBAIK — mayoritas untuk capex produktif</td>
+          <td class="neg">BURUK — mayoritas bayar utang</td>
+          <td class="warn">SEDANG — modal kerja beli genset (aset)</td>
+          <td class="warn">SEDANG</td>
+          <td class="neg">SEBAGIAN BESAR bayar utang</td>
+          <td class="neg">BURUK — konser adalah OPEX, bukan aset; akuisisi ulang Slavina kontroversial</td>
+        </tr>
+        <tr>
+          <td><strong>Lock-up Pengendali</strong></td>
+          <td>Standar BEI (8 bulan)</td>
+          <td>Standar BEI</td>
+          <td class="warn">GTP akan eksekusi opsi beli 1,04 M saham BMSI max 5 hari setelah listing</td>
+          <td>Standar BEI</td>
+          <td>Standar BEI</td>
+          <td>Standar BEI</td>
+        </tr>
+        <tr>
+          <td><strong>Catatan Kritis</strong></td>
+          <td>—</td>
+          <td>Dana IP signifikan untuk bayar utang anak usaha</td>
+          <td class="warn">Transfer hak suara ke GTP sebelum listing — perhatikan perubahan kontrol</td>
+          <td>—</td>
+          <td>Emisi sangat kecil (Rp62 M) → likuiditas saham rendah</td>
+          <td class="neg">Akuisisi ulang Slavina: dibeli, dijual 2023, dibeli lagi 2026 dari uang publik — transparansi harga dipertanyakan</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout danger">
+    <strong>Peringatan RANS — Slavina Controversy:</strong> RANS sebelumnya memiliki Slavina, menjualnya tahun 2023 dengan alasan "belum menjadi fokus", lalu berencana mengakuisisi kembali menggunakan ~Rp85 M (≈20%) dana IPO. Harga penjualan 2023 tidak diungkapkan prospektus, sehingga publik tidak dapat memverifikasi apakah buyback ini menguntungkan atau merugikan investor baru.
+  </div>
+</div>
+
+
+<!-- ══ 10. VALUATION ══ -->
+<div class="section" id="s10">
+  <div class="section-header">
+    <span class="section-num">10</span>
+    <h2>Valuation</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emiten</th>
+          <th>P/E IPO</th>
+          <th>PBV IPO</th>
+          <th>Market Cap</th>
+          <th>Peer P/E di BEI</th>
+          <th>Kesimpulan Valuasi</th>
+          <th>Fair Value Est.</th>
+          <th>Upside/Downside</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JELI</strong></td>
+          <td class="num neg">31–39x</td>
+          <td class="num">N/A</td>
+          <td class="num">Rp1,21–1,51 T</td>
+          <td>GOOD 15x; CLEO 25x; ULTJ 20x</td>
+          <td class="neg">PREMIUM TINGGI — hanya justified jika revenue bisa naik</td>
+          <td>Rp900–1.000 (tengah)</td>
+          <td class="warn">Upside terbatas; risiko koreksi jika pertumbuhan miss</td>
+        </tr>
+        <tr>
+          <td><strong>JECX</strong></td>
+          <td class="num neg">52,9–61,7x</td>
+          <td class="num">N/A</td>
+          <td class="num">Rp3,9–4,55 T</td>
+          <td>MIKA 35x; HEAL 28x; RSUD swasta 25–40x</td>
+          <td class="neg">PALING MAHAL — 60x+ hanya justified untuk growth 40%+/tahun</td>
+          <td>Rp800–1.000 (fair)</td>
+          <td class="neg">Downside signifikan jika hype hilang; listing gain mungkin tapi fundamental mahal</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>BACH</strong></td>
+          <td class="num pos">10,5–13,1x</td>
+          <td class="num warn">2,1–2,6x</td>
+          <td class="num">Rp1,63–2,04 T</td>
+          <td>Infrastruktur telko: TOWR 15–20x; TBIG 12–15x</td>
+          <td class="pos">MURAH — premium Djarum belum sepenuhnya terefleksi</td>
+          <td>Rp550–700 (fair 2027)</td>
+          <td class="pos">UPSIDE 25–40% dalam 12–18 bulan jika eksekusi baik</td>
+        </tr>
+        <tr>
+          <td><strong>EMMI</strong></td>
+          <td class="num warn">22,8–26,3x</td>
+          <td class="num warn">2,1–2,2x</td>
+          <td class="num">Rp777–898 M</td>
+          <td>KAEF 20x; alkes regional 20–30x</td>
+          <td class="warn">WAJAR-SEDANG — perlu konfirmasi pertumbuhan berlanjut</td>
+          <td>Rp500–560</td>
+          <td class="warn">Upside 10–20% jika consumables expansion berhasil</td>
+        </tr>
+        <tr class="highlight-row">
+          <td><strong>PRDL</strong></td>
+          <td class="num pos">10,3–12,4x</td>
+          <td class="num pos">1,29–1,44x</td>
+          <td class="num">~Rp210 M</td>
+          <td>PRDA 20x; diagnostik regional 15–25x</td>
+          <td class="pos">MURAH SECARA RELATIF — ekosistem Prodia belum dihargai</td>
+          <td>Rp140–180</td>
+          <td class="pos">UPSIDE 30–50% jika likuiditas meningkat pasca listing</td>
+        </tr>
+        <tr>
+          <td><strong>RANS</strong></td>
+          <td class="num neg">30–38x</td>
+          <td class="num">N/A</td>
+          <td class="num">N/A detail</td>
+          <td>MNC Group 10–15x; media digital 20–30x</td>
+          <td class="neg">MAHAL untuk emiten dengan laba menurun</td>
+          <td>Rp110–140</td>
+          <td class="neg">Listing gain mungkin (hype); tapi fundamental tidak mendukung medium term</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 11. SWOT ══ -->
+<div class="section" id="s11">
+  <div class="section-header">
+    <span class="section-num">11</span>
+    <h2>SWOT Analysis</h2>
+  </div>
+
+  <!-- BACH (best) -->
+  <h3 style="color:var(--accent); margin-bottom:12px; font-size:16px;">BACH — PT Bach Multi Global Tbk</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:25%">Strengths</th><th style="width:25%">Weaknesses</th><th style="width:25%">Opportunities</th><th style="width:25%">Threats</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>• Revenue tumbuh 40% konsisten<br>• Laba naik 98%<br>• Sole agent Himoinsa (Spanyol)<br>• Ekosistem Djarum — captive clients TOWR/SUPR/Protelindo<br>• Valuasi P/E murah 10–13x</td>
+          <td>• 29,6% dana IPO untuk bayar utang<br>• Inventori genset besar (kas seret)<br>• Bergantung pemasok asing (Spanyol &amp; China)<br>• Rekam jejak UW Erdikha terbatas</td>
+          <td>• Booming data center &amp; 5G<br>• Pasar genset tumbuh ke US$1,76 M (2035)<br>• Hilirisasi mineral = demand backup power<br>• GTP menjadi pemegang saham mayoritas → sinergi lebih besar</td>
+          <td>• Kompetisi ketat dari distributor genset lain<br>• Sole agency Himoinsa bisa berakhir<br>• Siklus capex telko bisa melambat<br>• Risiko kurs (produk impor)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PRDL -->
+  <h3 style="color:var(--accent); margin-bottom:12px; font-size:16px;">PRDL — PT Prodia Diagnostic Line Tbk</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Strengths</th><th>Weaknesses</th><th>Opportunities</th><th>Threats</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>• NPM 22,8% &amp; ROE 20,5% tinggi<br>• Valuasi P/E 10–12x (termurah)<br>• 70%+ faskes Indonesia pakai produknya<br>• Ekosistem Prodia (PRDA) + Diasys Jerman<br>• Distributor tumbuh 21 → 45 dalam setahun</td>
+          <td>• Revenue volatile (Rp111 M FY23 → Rp59 M FY24 → Rp74 M FY25)<br>• 56,8% dana IPO untuk bayar utang<br>• Emisi sangat kecil (Rp62 M) → likuiditas rendah<br>• Konsentrasi pelanggan (Rajawali Nusindo 33%)</td>
+          <td>• BPJS preventive health expansion<br>• Biomolekular diagnostik tumbuh pesat<br>• 47%+ faskes belum jadi pelanggan<br>• Target 20%+ growth/tahun</td>
+          <td>• Ketergantungan belanja pemerintah<br>• Kompetitor global: Sysmex, Roche, Abbott<br>• High-base effect jika dapat proyek besar lagi<br>• Saham illiquid pasca listing</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- JELI -->
+  <h3 style="color:var(--accent); margin-bottom:12px; font-size:16px;">JELI — PT Niramas Utama Tbk</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Strengths</th><th>Weaknesses</th><th>Opportunities</th><th>Threats</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>• Brand INACO 35 tahun, top of mind<br>• Market leader jelly 49,57%<br>• 89% dana IPO produktif<br>• Ekspor ke 7 negara<br>• Emiten syariah = basis investor luas</td>
+          <td>• Revenue turun 2 tahun berturut<br>• Cash flow operasional turun 83%<br>• Piutang naik ke Rp174 M<br>• Valuasi premium P/E 31–39x</td>
+          <td>• Ekspansi gummy candy (kategori baru)<br>• Ekspansi Afrika &amp; Eropa 2026<br>• Tren makanan sehat &amp; natural<br>• Kapasitas produksi baru dari IPO</td>
+          <td>• Private label ritel modern<br>• Tekanan harga bahan baku kelapa<br>• Substitusi produk internasional<br>• Volume penjualan belum terbukti pulih</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- JECX -->
+  <h3 style="color:var(--accent); margin-bottom:12px; font-size:16px;">JECX — PT Nitrasanata Dharma Tbk</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Strengths</th><th>Weaknesses</th><th>Opportunities</th><th>Threats</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>• Brand JEC Eye Hospitals premium — TBI 43%<br>• 16 fasilitas kesehatan<br>• Dividen konsisten naik 3 tahun<br>• Komitmen dividen 50% laba<br>• Afiliasi Emtek</td>
+          <td>• Valuasi P/E 53–62x — sangat mahal<br>• Mayoritas dana IPO untuk bayar utang<br>• Harga per saham Rp1.200–1.400 (berat untuk ritel)<br>• Detail keuangan lengkap belum tersedia</td>
+          <td>• Aging population Indonesia<br>• Medical tourism Bali KEK<br>• 17% penduduk gangguan penglihatan<br>• Ekspansi klinik baru</td>
+          <td>• Kompetitor RS mata premium lain<br>• Regulasi BPJS &amp; tarif layanan<br>• Siklus ekonomi pengaruhi pasien non-BPJS</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- EMMI -->
+  <h3 style="color:var(--accent); margin-bottom:12px; font-size:16px;">EMMI — PT ESA Medika Mandiri Tbk</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Strengths</th><th>Weaknesses</th><th>Opportunities</th><th>Threats</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>• Sole distributor merek global Jerman<br>• 200+ RS klien; 25+ tahun pengalaman<br>• Laba tumbuh 210% FY25<br>• BRI Danareksa sebagai UW (tier 1)<br>• Proyek World Bank &amp; IsDB</td>
+          <td>• 98,5% revenue dari pemerintah (konsentrasi tinggi)<br>• Leverage relatif tinggi (turun tapi masih 0,74x LT/equity)<br>• Model bisnis project-based tidak berulang<br>• Recurring income rendah saat ini</td>
+          <td>• Ekspansi benang bedah (consumables)<br>• Program 500 RS Kemenkes 2029<br>• CAGR alkes 8,68% hingga 2030<br>• Pabrik Cikupa → produksi sendiri</td>
+          <td>• Perubahan kebijakan anggaran pemerintah<br>• Kompetitor alkes global masuk langsung<br>• Keterlambatan pembayaran proyek pemerintah<br>• TKDN tekanan kompetitif</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <!-- RANS -->
+  <h3 style="color:var(--accent); margin-bottom:12px; font-size:16px;">RANS — PT RANS Entertainmen Indonesia Tbk</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Strengths</th><th>Weaknesses</th><th>Opportunities</th><th>Threats</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>• 155 juta followers lintas platform<br>• Brand Raffi-Nagita sangat dikenal<br>• Neraca membaik; utang turun; kas Rp100 M<br>• Ekosistem hiburan luas: konten, konser, produk<br>• Hype IPO tinggi (antrian investor #3)</td>
+          <td>• Revenue turun 3 tahun berturut-turut<br>• Laba turun 42% FY25<br>• Ketergantungan ekstrem pada figur pendiri<br>• Slavina controversy (akuisisi ulang)<br>• 37,6% dana IPO untuk konser (OPEX)</td>
+          <td>• Monetisasi AI konten<br>• Cipungland sebagai aset fisik baru<br>• Konser skala internasional<br>• Diversifikasi portfolio — kosmetik, F&amp;B<br>• Creator economy terus berkembang</td>
+          <td>• Isu reputasi figur publik<br>• Platform sosmed bisa ganti algoritma<br>• Kompetitor creator economy muncul<br>• Cipungland execution risk tinggi<br>• Slavina beauty market semakin kompetitif</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 12. RISK ANALYSIS ══ -->
+<div class="section" id="s12">
+  <div class="section-header">
+    <span class="section-num">12</span>
+    <h2>Risk Analysis</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Jenis Risiko</th>
+          <th>JELI</th>
+          <th>JECX</th>
+          <th>BACH</th>
+          <th>EMMI</th>
+          <th>PRDL</th>
+          <th>RANS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Risiko Bisnis</td>
+          <td class="warn">Volume turun</td>
+          <td class="pos">Rendah — demand stabil</td>
+          <td class="warn">Siklus telko capex</td>
+          <td class="warn">Project-based</td>
+          <td class="warn">Revenue volatile</td>
+          <td class="neg">TINGGI — model bisnis fragile</td>
+        </tr>
+        <tr>
+          <td>Risiko Regulasi</td>
+          <td class="pos">Rendah</td>
+          <td class="warn">Regulasi BPJS</td>
+          <td class="pos">Rendah</td>
+          <td class="warn">TKDN &amp; anggaran</td>
+          <td class="warn">Ketergantungan APBN</td>
+          <td class="warn">Regulasi konten digital</td>
+        </tr>
+        <tr>
+          <td>Risiko Kurs</td>
+          <td class="warn">Bahan baku impor</td>
+          <td class="pos">Rendah</td>
+          <td class="neg">Tinggi — beli genset dari Spanyol &amp; China</td>
+          <td class="warn">Alkes impor</td>
+          <td class="warn">Komponen IVD</td>
+          <td class="pos">Rendah</td>
+        </tr>
+        <tr>
+          <td>Risiko Kompetisi</td>
+          <td class="warn">Private label</td>
+          <td class="pos">Rendah — brand kuat</td>
+          <td class="warn">Kompetitor genset</td>
+          <td class="warn">Distributor global</td>
+          <td class="neg">Sysmex, Roche, Abbott</td>
+          <td class="neg">Creator economy kompetitif</td>
+        </tr>
+        <tr>
+          <td>Risiko Likuiditas Saham</td>
+          <td class="pos">Rendah — free float 25%</td>
+          <td class="warn">Sedang — harga mahal</td>
+          <td class="pos">Rendah — free float 15%+</td>
+          <td class="pos">Rendah</td>
+          <td class="neg">TINGGI — emisi hanya Rp62 M</td>
+          <td class="pos">Rendah — hype besar</td>
+        </tr>
+        <tr>
+          <td>Risiko Corporate Governance</td>
+          <td class="pos">Rendah</td>
+          <td class="pos">Rendah</td>
+          <td class="warn">Peralihan kontrol ke GTP pasca-IPO</td>
+          <td class="pos">Rendah</td>
+          <td class="pos">Rendah — Prodia Group track record baik</td>
+          <td class="neg">TINGGI — Slavina controversy; ketergantungan figur</td>
+        </tr>
+        <tr>
+          <td>Risiko Key Person</td>
+          <td class="pos">Rendah</td>
+          <td class="warn">Dokter spesialis kunci</td>
+          <td class="pos">Rendah</td>
+          <td class="pos">Rendah</td>
+          <td class="pos">Rendah</td>
+          <td class="neg">SANGAT TINGGI — Raffi &amp; Nagita = perusahaan</td>
+        </tr>
+        <tr>
+          <td>Risiko Konsentrasi Pelanggan</td>
+          <td class="pos">Terdiversifikasi</td>
+          <td class="pos">Terdiversifikasi</td>
+          <td class="warn">Terkonsentrasi ke Grup Djarum (telko)</td>
+          <td class="neg">98,5% pemerintah</td>
+          <td class="neg">Rajawali Nusindo 33% revenue</td>
+          <td class="warn">Advertiser tertentu</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 13. ESG ══ -->
+<div class="section" id="s13">
+  <div class="section-header">
+    <span class="section-num">13</span>
+    <h2>ESG Analysis</h2>
+  </div>
+
+  <p style="margin-bottom:20px; color:var(--ink-muted);">Skor ESG 1–10 berdasarkan informasi publik yang tersedia dari prospektus dan laporan perusahaan. Catatan: tidak semua emiten menerbitkan laporan ESG terpisah; skor ini merupakan estimasi analis.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emiten</th>
+          <th>E (Lingkungan)</th>
+          <th>S (Sosial)</th>
+          <th>G (Tata Kelola)</th>
+          <th>Skor Total /30</th>
+          <th>Catatan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JELI</strong></td>
+          <td class="warn">6/10</td>
+          <td class="pos">8/10</td>
+          <td class="warn">7/10</td>
+          <td class="warn"><strong>21/30</strong></td>
+          <td>Produk pangan alami positif; risiko limbah industri makanan</td>
+        </tr>
+        <tr>
+          <td><strong>JECX</strong></td>
+          <td class="warn">6/10</td>
+          <td class="pos">9/10</td>
+          <td class="pos">8/10</td>
+          <td class="pos"><strong>23/30</strong></td>
+          <td>Layanan kesehatan bermisi sosial; governance Emtek terstruktur</td>
+        </tr>
+        <tr>
+          <td><strong>BACH</strong></td>
+          <td class="warn">6/10</td>
+          <td class="warn">7/10</td>
+          <td class="pos">8/10</td>
+          <td class="warn"><strong>21/30</strong></td>
+          <td>Genset diesel = emisi karbon; infrastruktur telko pro-konektivitas; Djarum governance baik</td>
+        </tr>
+        <tr>
+          <td><strong>EMMI</strong></td>
+          <td class="warn">6/10</td>
+          <td class="pos">9/10</td>
+          <td class="warn">7/10</td>
+          <td class="warn"><strong>22/30</strong></td>
+          <td>Misi kesehatan sangat positif; governance cukup baik</td>
+        </tr>
+        <tr>
+          <td><strong>PRDL</strong></td>
+          <td class="warn">6/10</td>
+          <td class="pos">9/10</td>
+          <td class="pos">9/10</td>
+          <td class="pos"><strong>24/30</strong></td>
+          <td>Diagnostik preventif = dampak sosial besar; governance Prodia Group terbaik di kelas ini</td>
+        </tr>
+        <tr>
+          <td><strong>RANS</strong></td>
+          <td class="warn">5/10</td>
+          <td class="warn">7/10</td>
+          <td class="neg">5/10</td>
+          <td class="neg"><strong>17/30</strong></td>
+          <td>Governance lemah (Slavina controversy; key person risk); konten digital belum sustainable report</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 14. MANAGEMENT QUALITY ══ -->
+<div class="section" id="s14">
+  <div class="section-header">
+    <span class="section-num">14</span>
+    <h2>Management Quality</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emiten</th>
+          <th>Rekam Jejak</th>
+          <th>Kepemilikan Saham</th>
+          <th>Corporate Governance</th>
+          <th>Potensi Konflik Kepentingan</th>
+          <th>Skor Manajemen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JELI</strong></td>
+          <td>35 tahun di industri F&amp;B; rekam jejak solid</td>
+          <td>Niramas Utama International 73,92%</td>
+          <td>Standar; emiten syariah</td>
+          <td>Rendah</td>
+          <td class="pos">7/10</td>
+        </tr>
+        <tr>
+          <td><strong>JECX</strong></td>
+          <td>Afiliasi Emtek; manajemen RS profesional</td>
+          <td>Grup Emtek mayoritas</td>
+          <td>Baik — standar grup publik besar</td>
+          <td>Rendah</td>
+          <td class="pos">8/10</td>
+        </tr>
+        <tr>
+          <td><strong>BACH</strong></td>
+          <td>Djarum ecosystem; Budi Kurniawan Hartanto</td>
+          <td>GTP akan jadi mayoritas (51%) pasca-IPO</td>
+          <td>Baik — standar Djarum Group</td>
+          <td>Sedang — transfer kontrol pasca-IPO perlu diperhatikan</td>
+          <td class="pos">8/10</td>
+        </tr>
+        <tr>
+          <td><strong>EMMI</strong></td>
+          <td>25 tahun di alkes; track record distribusi solid</td>
+          <td>Pendiri masih mayoritas</td>
+          <td>Standar</td>
+          <td>Rendah</td>
+          <td class="warn">7/10</td>
+        </tr>
+        <tr>
+          <td><strong>PRDL</strong></td>
+          <td>Cristina Sandjaja — professional, pengalaman Prodia Group</td>
+          <td>Prodia Group 90%; Diasys 10%</td>
+          <td>TERBAIK — standar Prodia Group (PRDA listed)</td>
+          <td>Rendah</td>
+          <td class="pos">9/10</td>
+        </tr>
+        <tr>
+          <td><strong>RANS</strong></td>
+          <td>Nagita Slavina Dirut; komitmen 3 tahun. Raffi Ahmad tokoh sentral</td>
+          <td>Raffi &amp; Nagita mayoritas</td>
+          <td>LEMAH — Slavina controversy; key person risk tidak dimitigasi sistemik</td>
+          <td>TINGGI — keputusan bisnis berbasis kepentingan keluarga pendiri</td>
+          <td class="neg">5/10</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 15. DIVIDEND ══ -->
+<div class="section" id="s15">
+  <div class="section-header">
+    <span class="section-num">15</span>
+    <h2>Dividend Analysis</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emiten</th>
+          <th>Kebijakan Dividen</th>
+          <th>DPR Komitmen</th>
+          <th>Histori Dividen</th>
+          <th>Kemampuan Bayar</th>
+          <th>Dividend Yield Est. (harga tengah)</th>
+          <th>Daya Tarik Dividen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>JELI</strong></td>
+          <td>Max 30% dari laba bersih per tahun</td>
+          <td>30%</td>
+          <td>Belum pernah bagi dividen (baru IPO)</td>
+          <td class="warn">Sedang — cash flow operasional lemah</td>
+          <td class="warn">~0,6–0,9%</td>
+          <td class="warn">Rendah — yield kecil</td>
+        </tr>
+        <tr>
+          <td><strong>JECX</strong></td>
+          <td>Min 50% dari laba bersih mulai buku 2026</td>
+          <td><strong>50%</strong></td>
+          <td class="pos">Naik konsisten: Rp63,25 M → Rp71,5 M → Rp76,5 M (2023–2025)</td>
+          <td class="pos">Baik — cash flow layanan medis stabil</td>
+          <td class="warn">~0,9–1,1% (valuasi mahal)</td>
+          <td class="warn">DPR tinggi tapi yield rendah karena harga mahal</td>
+        </tr>
+        <tr>
+          <td><strong>BACH</strong></td>
+          <td>Max 50% dari laba bersih mulai buku 2026</td>
+          <td><strong>50%</strong></td>
+          <td class="warn">Fluktuatif: Rp129,1 M (2023) → Rp17,7 M (2024) → Rp50 M (2025)</td>
+          <td class="pos">Meningkat — laba FY25 Rp155 M</td>
+          <td class="pos">~3,8–4,8% (valuasi murah!)</td>
+          <td class="pos">MENARIK — yield tertinggi di antara 6 emiten</td>
+        </tr>
+        <tr>
+          <td><strong>EMMI</strong></td>
+          <td>Belum ditentukan eksplisit</td>
+          <td>N/A</td>
+          <td>N/A</td>
+          <td class="warn">Sedang</td>
+          <td class="warn">N/A</td>
+          <td class="warn">Tidak menjadi daya tarik utama</td>
+        </tr>
+        <tr>
+          <td><strong>PRDL</strong></td>
+          <td>Sesuai ketentuan (tidak disebutkan eksplisit)</td>
+          <td>N/A</td>
+          <td>N/A</td>
+          <td class="warn">Sedang — emisi kecil, butuh reinvestasi</td>
+          <td class="warn">N/A</td>
+          <td class="warn">Bukan fokus saat ini — growth story</td>
+        </tr>
+        <tr>
+          <td><strong>RANS</strong></td>
+          <td>Sesuai ketentuan</td>
+          <td>N/A</td>
+          <td>N/A</td>
+          <td class="neg">Rendah — laba turun; dana IPO habis untuk ekspansi</td>
+          <td class="neg">N/A</td>
+          <td class="neg">Tidak menarik</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 16. COMPETITIVE ADVANTAGE ══ -->
+<div class="section" id="s16">
+  <div class="section-header">
+    <span class="section-num">16</span>
+    <h2>Competitive Advantage</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Dimensi Moat</th>
+          <th>JELI</th>
+          <th>JECX</th>
+          <th>BACH</th>
+          <th>EMMI</th>
+          <th>PRDL</th>
+          <th>RANS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Brand</td>
+          <td class="pos">9/10 (INACO 35 tahun)</td>
+          <td class="pos">9/10 (JEC premium)</td>
+          <td class="warn">6/10</td>
+          <td class="warn">6/10</td>
+          <td class="warn">7/10 (Proline + Prodia)</td>
+          <td class="pos">9/10 (Raffi-Nagita)</td>
+        </tr>
+        <tr>
+          <td>Network Effect</td>
+          <td class="warn">5/10</td>
+          <td class="warn">6/10</td>
+          <td class="warn">7/10 (ekosistem Djarum)</td>
+          <td class="warn">6/10</td>
+          <td class="pos">8/10 (ekosistem Prodia)</td>
+          <td class="pos">9/10 (follower base)</td>
+        </tr>
+        <tr>
+          <td>Cost Advantage</td>
+          <td class="warn">6/10</td>
+          <td class="warn">5/10</td>
+          <td class="pos">8/10 (scale + captive)</td>
+          <td class="warn">6/10</td>
+          <td class="warn">6/10</td>
+          <td class="warn">5/10</td>
+        </tr>
+        <tr>
+          <td>Switching Cost</td>
+          <td class="warn">4/10</td>
+          <td class="pos">8/10</td>
+          <td class="warn">6/10</td>
+          <td class="warn">7/10 (purna jual alkes)</td>
+          <td class="pos">8/10 (instrumen terikat reagen)</td>
+          <td class="neg">2/10</td>
+        </tr>
+        <tr>
+          <td>Exclusive License/Patent</td>
+          <td class="warn">5/10</td>
+          <td class="warn">6/10</td>
+          <td class="pos">8/10 (sole agent Himoinsa)</td>
+          <td class="pos">8/10 (sole distributor)</td>
+          <td class="pos">7/10 (kemitraan Diasys)</td>
+          <td class="neg">3/10</td>
+        </tr>
+        <tr>
+          <td>Distribution</td>
+          <td class="pos">8/10 (251 titik)</td>
+          <td class="pos">8/10 (5 RS + 11 klinik)</td>
+          <td class="pos">9/10 (41.000 site)</td>
+          <td class="pos">8/10 (200+ RS)</td>
+          <td class="pos">8/10 (370 kab/kota)</td>
+          <td class="warn">6/10</td>
+        </tr>
+        <tr>
+          <td><strong>Skor Moat Total /70</strong></td>
+          <td class="warn"><strong>37</strong></td>
+          <td class="pos"><strong>42</strong></td>
+          <td class="pos"><strong>44</strong></td>
+          <td class="warn"><strong>41</strong></td>
+          <td class="pos"><strong>44</strong></td>
+          <td class="neg"><strong>34</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 17. SCORECARD ══ -->
+<div class="section" id="s17">
+  <div class="section-header">
+    <span class="section-num">17</span>
+    <h2>Investment Scorecard</h2>
+  </div>
+
+  <p style="margin-bottom:20px; color:var(--ink-muted);">Skor 0–20 per dimensi; total maksimal 100.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Kriteria (Max)</th>
+          <th>JELI</th>
+          <th>JECX</th>
+          <th>BACH</th>
+          <th>EMMI</th>
+          <th>PRDL</th>
+          <th>RANS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Business Quality (20)</strong></td>
+          <td class="num warn">13</td>
+          <td class="num pos">16</td>
+          <td class="num pos">15</td>
+          <td class="num warn">13</td>
+          <td class="num pos">16</td>
+          <td class="num neg">9</td>
+        </tr>
+        <tr>
+          <td><strong>Financial Strength (20)</strong></td>
+          <td class="num warn">11</td>
+          <td class="num pos">14</td>
+          <td class="num pos">15</td>
+          <td class="num warn">11</td>
+          <td class="num pos">15</td>
+          <td class="num neg">8</td>
+        </tr>
+        <tr>
+          <td><strong>Growth (20)</strong></td>
+          <td class="num warn">11</td>
+          <td class="num warn">13</td>
+          <td class="num pos">17</td>
+          <td class="num pos">14</td>
+          <td class="num warn">13</td>
+          <td class="num neg">7</td>
+        </tr>
+        <tr>
+          <td><strong>Valuation (20)</strong></td>
+          <td class="num neg">8</td>
+          <td class="num neg">5</td>
+          <td class="num pos">18</td>
+          <td class="num warn">12</td>
+          <td class="num pos">18</td>
+          <td class="num neg">7</td>
+        </tr>
+        <tr>
+          <td><strong>Risk (20)</strong></td>
+          <td class="num warn">11</td>
+          <td class="num warn">12</td>
+          <td class="num warn">13</td>
+          <td class="num warn">11</td>
+          <td class="num warn">13</td>
+          <td class="num neg">6</td>
+        </tr>
+        <tr style="background:#1a3a6b; color:#fff; font-size:14px;">
+          <td><strong>TOTAL SKOR /100</strong></td>
+          <td class="num"><strong>54</strong></td>
+          <td class="num"><strong>60</strong></td>
+          <td class="num"><strong style="color:var(--accent2);">78</strong></td>
+          <td class="num"><strong>61</strong></td>
+          <td class="num"><strong style="color:var(--accent2);">75</strong></td>
+          <td class="num"><strong>37</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 18. RECOMMENDATION ══ -->
+<div class="section" id="s18">
+  <div class="section-header">
+    <span class="section-num">18</span>
+    <h2>Recommendation</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Emiten</th>
+          <th>Target Price (12 Bulan)</th>
+          <th>Expected Return</th>
+          <th>Rekomendasi</th>
+          <th>Alasan Kunci</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>BACH</strong></td>
+          <td class="num pos">Rp580–650 (dari Rp450 tengah)</td>
+          <td class="num pos">+29–44%</td>
+          <td><span class="rec-badge rec-strong-buy">STRONG BUY</span></td>
+          <td>Valuasi murah 11x; pertumbuhan revenue &amp; laba konsisten 3 tahun; moat Djarum; sektor genset &amp; telko struktural jangka panjang; dividen yield menarik 4%+</td>
+        </tr>
+        <tr>
+          <td><strong>PRDL</strong></td>
+          <td class="num pos">Rp145–175 (dari Rp110 tengah)</td>
+          <td class="num pos">+32–59%</td>
+          <td><span class="rec-badge rec-buy">BUY</span></td>
+          <td>Valuasi paling murah (P/E 11x, PBV 1,4x); NPM 22,8% tertinggi di kelasnya; ekosistem Prodia; growth 20%+/tahun target. Risiko: emisi kecil = likuiditas terbatas</td>
+        </tr>
+        <tr>
+          <td><strong>EMMI</strong></td>
+          <td class="num warn">Rp520–580 (dari Rp480 tengah)</td>
+          <td class="num warn">+8–21%</td>
+          <td><span class="rec-badge rec-accumulate">ACCUMULATE</span></td>
+          <td>Pertumbuhan laba kuat; sektor alkes struktural; sole distributor moat. Catatan: 98,5% revenue dari pemerintah = risiko konsentrasi; leverage relatif tinggi. Cicil beli bertahap</td>
+        </tr>
+        <tr>
+          <td><strong>JELI</strong></td>
+          <td class="num warn">Rp950–1.050 (dari Rp1.010 tengah)</td>
+          <td class="num warn">−6% s/d +4%</td>
+          <td><span class="rec-badge rec-hold">HOLD/WATCH</span></td>
+          <td>Brand kuat dan market leader, tapi: (1) revenue turun 2 tahun, (2) cash flow operasional jeblok 83%, (3) valuasi P/E 35x premium. Tunggu konfirmasi pembalikan revenue sebelum masuk</td>
+        </tr>
+        <tr>
+          <td><strong>JECX</strong></td>
+          <td class="num warn">Rp1.200–1.500 (target tergantung hype)</td>
+          <td class="num warn">−14% s/d +7%</td>
+          <td><span class="rec-badge rec-hold">HOLD/SPECULATIVE</span></td>
+          <td>Bisnis terbaik secara kualitas (rumah sakit mata premium, brand #1), tapi: P/E 60x tidak terjustifikasi fundamental. Cocok untuk trader listing gain; hindari untuk investor value jangka panjang pada harga IPO</td>
+        </tr>
+        <tr>
+          <td><strong>RANS</strong></td>
+          <td class="num neg">Rp130–160 (dari Rp152 tengah)</td>
+          <td class="num neg">−15% s/d +5%</td>
+          <td><span class="rec-badge rec-reduce">REDUCE/AVOID</span></td>
+          <td>Revenue turun 3 tahun berturut; laba FY25 −42%; penggunaan dana IPO kontroversial (konser = OPEX; Slavina re-akuisisi tidak transparan); ketergantungan figur publik ekstrem. Hype bisa hasilkan listing gain singkat, tapi fundamental tidak mendukung investasi jangka menengah</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!-- ══ 19. RANKING ══ -->
+<div class="section" id="s19">
+  <div class="section-header">
+    <span class="section-num">19</span>
+    <h2>Ranking Keenam IPO</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Ranking</th>
+          <th>Emiten</th>
+          <th>Kualitas Bisnis</th>
+          <th>Pertumbuhan</th>
+          <th>Profitabilitas</th>
+          <th>Kesehatan Neraca</th>
+          <th>Kualitas Cash Flow</th>
+          <th>Valuasi</th>
+          <th>Risiko</th>
+          <th>Governance</th>
+          <th>Prospek Jangka Panjang</th>
+          <th>Potensi Kenaikan Post-IPO</th>
+          <th>Total /100</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:#e8f5e9;">
+          <td><strong>#1</strong></td>
+          <td><strong>BACH</strong></td>
+          <td class="pos">15</td>
+          <td class="pos">17</td>
+          <td class="pos">15</td>
+          <td class="warn">13</td>
+          <td class="warn">12</td>
+          <td class="pos">18</td>
+          <td class="warn">13</td>
+          <td class="pos">16</td>
+          <td class="pos">16</td>
+          <td class="pos">17</td>
+          <td class="pos"><strong>152 / 200</strong></td>
+        </tr>
+        <tr style="background:#e3f2fd;">
+          <td><strong>#2</strong></td>
+          <td><strong>PRDL</strong></td>
+          <td class="pos">15</td>
+          <td class="warn">13</td>
+          <td class="pos">17</td>
+          <td class="pos">15</td>
+          <td class="pos">14</td>
+          <td class="pos">18</td>
+          <td class="warn">13</td>
+          <td class="pos">17</td>
+          <td class="pos">15</td>
+          <td class="warn">13</td>
+          <td class="pos"><strong>150 / 200</strong></td>
+        </tr>
+        <tr>
+          <td><strong>#3</strong></td>
+          <td><strong>JECX</strong></td>
+          <td class="pos">16</td>
+          <td class="warn">13</td>
+          <td class="pos">15</td>
+          <td class="warn">12</td>
+          <td class="pos">14</td>
+          <td class="neg">5</td>
+          <td class="warn">12</td>
+          <td class="pos">16</td>
+          <td class="pos">16</td>
+          <td class="warn">12</td>
+          <td class="warn"><strong>131 / 200</strong></td>
+        </tr>
+        <tr>
+          <td><strong>#4</strong></td>
+          <td><strong>EMMI</strong></td>
+          <td class="warn">13</td>
+          <td class="pos">14</td>
+          <td class="warn">12</td>
+          <td class="warn">11</td>
+          <td class="warn">11</td>
+          <td class="warn">12</td>
+          <td class="warn">11</td>
+          <td class="warn">13</td>
+          <td class="warn">13</td>
+          <td class="warn">12</td>
+          <td class="warn"><strong>122 / 200</strong></td>
+        </tr>
+        <tr>
+          <td><strong>#5</strong></td>
+          <td><strong>JELI</strong></td>
+          <td class="warn">13</td>
+          <td class="neg">8</td>
+          <td class="warn">10</td>
+          <td class="warn">10</td>
+          <td class="neg">7</td>
+          <td class="neg">8</td>
+          <td class="warn">11</td>
+          <td class="warn">13</td>
+          <td class="warn">12</td>
+          <td class="warn">10</td>
+          <td class="neg"><strong>102 / 200</strong></td>
+        </tr>
+        <tr>
+          <td><strong>#6</strong></td>
+          <td><strong>RANS</strong></td>
+          <td class="neg">9</td>
+          <td class="neg">6</td>
+          <td class="warn">10</td>
+          <td class="warn">10</td>
+          <td class="warn">10</td>
+          <td class="neg">6</td>
+          <td class="neg">6</td>
+          <td class="neg">7</td>
+          <td class="neg">8</td>
+          <td class="warn">11</td>
+          <td class="neg"><strong>83 / 200</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px; color:var(--ink-faint); margin-top:8px;">*JECX di ranking #3 meski bisnis terbaik, karena valuasi sangat mahal (P/E 60x) yang membebani skor. RANS ranking terakhir karena fundamental memburuk &amp; governance terbatas.</p>
+</div>
+
+
+<!-- ══ 20. FINAL VERDICT ══ -->
+<div class="section" id="s20">
+  <div class="section-header">
+    <span class="section-num">20</span>
+    <h2>Final Verdict</h2>
+  </div>
+
+  <div class="verdict-grid">
+    <div class="verdict-box green">
+      <div class="verdict-label">Paling Layak Diikuti (Value)</div>
+      <div class="verdict-ticker">BACH &amp; PRDL</div>
+      <div class="verdict-desc">BACH menawarkan valuasi P/E 10–13x untuk bisnis dengan pertumbuhan revenue 40% dan afiliasi Djarum — undervalued secara relatif. PRDL menawarkan NPM 22,8% dan ROE 20,5% pada P/E hanya 10–12x — salah satu kombinasi kualitas-harga terbaik di pasar IPO Indonesia 2026. Keduanya masuk kategori <em>quality at a reasonable price</em>.</div>
+    </div>
+
+    <div class="verdict-box red">
+      <div class="verdict-label">Terlalu Mahal</div>
+      <div class="verdict-ticker">JECX</div>
+      <div class="verdict-desc">P/E 53–62x untuk rumah sakit mata, walaupun kualitas bisnisnya unggul. Valuasi ini hanya justified jika JECX mampu mempertahankan pertumbuhan laba 30–40% per tahun selama 5 tahun ke depan. Risiko koreksi signifikan jika ekspektasi pertumbuhan meleset. Cocok untuk trader, bukan value investor.</div>
+    </div>
+
+    <div class="verdict-box red">
+      <div class="verdict-label">Risiko Terbesar</div>
+      <div class="verdict-ticker">RANS</div>
+      <div class="verdict-desc">Revenue turun 3 tahun berturut-turut; laba anjlok 42% FY25; 37,6% dana IPO untuk konser (OPEX); akuisisi ulang Slavina tidak transparan; ketergantungan eksklusif pada Raffi Ahmad &amp; Nagita Slavina sebagai key person — risiko bisnis tertinggi di antara 6 emiten. Fundamental tidak mendukung harga IPO Rp135–170.</div>
+    </div>
+
+    <div class="verdict-box blue">
+      <div class="verdict-label">Cocok Investor Jangka Panjang</div>
+      <div class="verdict-ticker">BACH, PRDL &amp; JECX</div>
+      <div class="verdict-desc">BACH: infrastruktur strategis (genset + telko) dengan Djarum backing — dekade mendatang. PRDL: diagnostik IVD dengan ekosistem Prodia — sektor structurally growing. JECX: layanan spesialis mata premium dengan aging population tailwind — jika dibeli saat valuasi lebih reasonable (koreksi pasar).</div>
+    </div>
+
+    <div class="verdict-box orange">
+      <div class="verdict-label">Cocok untuk IPO Listing Gain</div>
+      <div class="verdict-ticker">RANS &amp; JECX</div>
+      <div class="verdict-desc">RANS memiliki antrian IPO tertinggi ke-3 dan hype terbesar; JECX didukung underwriter dengan rekam jejak baik. Keduanya berpotensi naik 10–30% di hari pertama listing didorong sentimen bukan fundamental. Strategi: beli di masa penawaran, jual di hari listing. Bukan untuk hold jangka panjang pada harga IPO.</div>
+    </div>
+
+    <div class="verdict-box">
+      <div class="verdict-label">Potensi Kenaikan Terbesar (12M)</div>
+      <div class="verdict-ticker">PRDL &amp; BACH</div>
+      <div class="verdict-desc">PRDL memiliki potensi re-rating terbesar: P/E 10x → P/E 20x (peers PRDA) = potensi kenaikan 80–100% dalam 18–24 bulan jika growth terkonfirmasi. BACH berpotensi naik 30–40% didorong sinergi Djarum pasca-pengambilalihan oleh GTP dan ekspansi sektor genset/data center.</div>
+    </div>
+  </div>
+
+  <hr class="divider" style="opacity:0.5; margin:36px 0;">
+
+  <div class="callout success">
+    <strong>Bottom Line Analyst:</strong> Dari enam IPO Juli 2026, <strong>BACH</strong> dan <strong>PRDL</strong> adalah pilihan fundamental terkuat dengan valuasi yang masih terjangkau. <strong>EMMI</strong> adalah pilihan spekulatif moderat dengan katalis ekspansi consumables. <strong>JELI</strong> perlu konfirmasi pembalikan revenue sebelum layak diakumulasi. <strong>JECX</strong> unggul kualitas bisnis tapi mahal — hanya untuk listing gain atau investasi jika valuasi terkoreksi ke P/E &lt;30x. <strong>RANS</strong> adalah IPO paling berisiko secara fundamental meski hype-nya paling besar di antara enam emiten — hindari untuk investasi jangka menengah-panjang.
+  </div>
+
+</div><!-- /section 20 -->
+
+</div><!-- /container -->
+
+<div class="footer">
+  <strong>Disclaimer Penting:</strong> Laporan ini dibuat berdasarkan data publik yang tersedia per 26 Juni 2026, meliputi prospektus awal, liputan media keuangan (Katadata, CNBC Indonesia, Kontan, IDNFinancials, Stockbit, Bareksa), dan analisis independen. Laporan ini bukan merupakan ajakan atau rekomendasi resmi untuk membeli atau menjual efek. Beberapa data keuangan (khususnya detail arus kas, capex, EBITDA per emiten) tidak tersedia secara lengkap dari prospektus ringkas publik dan ditandai N/A. Investor dianjurkan membaca prospektus resmi secara lengkap sebelum mengambil keputusan investasi. Investasi di saham IPO mengandung risiko termasuk kemungkinan kerugian modal.
+  <br><br>
+  <strong>Sumber Data:</strong> Prospektus Ringkas Resmi e-IPO.co.id | Katadata Bursa | CNBC Indonesia | Kontan Investasi | IDNFinancials | Stockbit Research | Bareksa | Fortune Indonesia | Warta Ekonomi | Bloomberg Technoz
+  <br><br>
+  © 2026 — Equity Research Analysis. Dibuat untuk tujuan edukasi dan referensi investasi.
+</div>
+
+</body>
+</html>
